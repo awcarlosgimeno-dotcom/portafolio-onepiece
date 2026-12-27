@@ -1,39 +1,16 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d1b2a"><title>Portafolio One Piece TCG</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
-<link rel="stylesheet" href="estilo.css"></head><body>
-<main>
-  <section id="v-escanear">
-    <div id="visor"><video id="video" playsinline muted></video><div id="guia"><i></i></div>
-      <div id="inicio"><button id="b-camara" class="pri">Abrir cámara</button><label class="btn">Hacer o elegir foto<input id="foto" type="file" accept="image/*" capture="environment" hidden></label></div></div>
-    <label id="camaras" hidden>Cámara<select id="camara"></select></label>
-    <p id="estado" role="status">Encaja la carta en el marco. El código de abajo a la derecha debe verse nítido.</p>
-    <form id="manual"><input id="codigo" placeholder="O escribe el código: OP05-119" autocomplete="off" autocapitalize="characters" aria-label="Código de la carta"><button>Ver</button></form>
-    <button id="es-don">Es un DON!! (no lleva código)</button>
-  </section>
-  <section id="v-coleccion" hidden>
-    <div class="idioma" id="col-idioma"></div>
-    <input id="buscar-set" type="search" placeholder="Buscar colección: OP18, Zoro, mazos…" autocomplete="off" aria-label="Buscar colección">
-    <div id="album"></div>
-  </section>
-  <section id="v-portafolio" hidden>
-    <div id="carteras"></div>
-    <header><small id="etiqueta">Valor según Cardmarket</small><h1 id="total">0,00 €</h1><p id="resumen"></p></header>
-    <div id="grafica"></div>
-    <div class="acc"><button id="anadir" class="pri">Añadir carta</button><button id="editar">Editar portafolio</button></div>
-    <div class="fila sep"><select id="orden" aria-label="Ordenar"><option value="valor">Más valor</option><option value="ganancia">Más ganancia</option><option value="sube">Más suben</option><option value="baja">Más bajan</option><option value="reciente">Recientes</option><option value="nombre">Nombre</option></select>
-      <button id="exportar">Guardar copia</button><label class="btn">Restaurar<input id="importar" type="file" accept=".json,application/json" hidden></label></div>
-    <div class="fila sep"><button id="sinc"></button><small id="sinc-estado" class="suave" role="status"></small></div>
-    <div id="lista"></div>
-  </section>
-  <section id="v-buscar" hidden>
-    <input id="q" type="search" placeholder="Nombre o código" autocomplete="off" aria-label="Buscar carta">
-    <div id="resultados"></div><p id="fecha"></p>
-  </section>
-</main>
-<nav><button data-v="escanear" aria-current="page">Escanear</button><button data-v="coleccion">Colección</button><button data-v="portafolio">Portafolio</button><button data-v="buscar">Buscar</button></nav>
-<dialog id="ficha"></dialog>
-<script src="lib/tesseract.min.js" defer></script><script type="module" src="app.js"></script>
-</body></html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ahora somos CartDex</title><meta name="robots" content="noindex"><link rel="canonical" href="https://cartdex.github.io/">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d1b2a;color:#f4ead5;font:17px/1.5 system-ui,sans-serif}main{max-width:460px;padding:24px;text-align:center}h1{margin:0 0 8px}i{font-style:normal;color:#f2b632}a,button{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:14px;border-radius:12px;border:1px solid #2a4058;background:#16283b;color:inherit;font:inherit;text-decoration:none;cursor:pointer}.pri{background:#f2b632;color:#1a1405;font-weight:700}p{color:#a9b8c6}[hidden]{display:none}</style></head>
+<body><main><h1>Cart<i>Dex</i></h1><p id="t">La app se ha mudado a una dirección nueva: cartdex.github.io</p>
+<a id="ir" class="pri" href="https://cartdex.github.io/">Abrir CartDex</a><button id="copia" hidden>Guardar copia de mis cartas</button><p id="n" hidden>Si tenías la app instalada en el móvil, instala CartDex desde el enlace nuevo. Tus cartas siguen también aquí, no se borra nada.</p></main>
+<script>
+var d = null; try { d = JSON.parse(localStorage.getItem('op-datos') || localStorage.getItem('op-portafolio')); } catch (e) {}
+var c = Array.isArray(d) ? d.length : d ? (d.carteras || []).reduce(function (s, k) { return s + (k.cartas || []).length; }, 0) + (d.album || []).length + (d.deseos || []).length + (d.favs || []).length : 0;
+if (c) {
+  var j = JSON.stringify(d), h = encodeURIComponent(j), ir = document.getElementById('ir'), b = document.getElementById('copia');
+  b.hidden = document.getElementById('n').hidden = false;
+  if (h.length < 1500000) { ir.href += '#cartas=' + h; ir.textContent = 'Llevar mis cartas a CartDex'; }
+  else document.getElementById('t').textContent += '. Guarda una copia y pulsa «Restaurar» en CartDex.';
+  b.onclick = function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([j], { type: 'application/json' })); a.download = 'cartdex-copia.json'; a.click(); };
+}
+</script></body></html>

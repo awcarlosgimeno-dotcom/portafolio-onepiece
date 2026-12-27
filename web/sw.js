@@ -1,11 +1,3 @@
-// Red primero (precios y app al día); si no hay conexión, lo último guardado. El OCR no cambia: caché primero.
-const CACHE = 'op-1';
-const BASE = ['./', 'app.js', 'ocr.js', 'sync.js', 'estilo.css', 'manifest.webmanifest', 'icono-192.png', 'datos/cartas.json'];
-self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
-self.addEventListener('fetch', e => {
-  const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin) return;
-  const red = () => fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); e.waitUntil(caches.open(CACHE).then(k => k.put(e.request, c))); } return r; });
-  e.respondWith(u.pathname.includes('/lib/') ? caches.match(e.request).then(r => r || red()) : red().catch(() => caches.match(e.request).then(r => r || Response.error())));
-});
+// La app se ha mudado: se quita la caché antigua para que siempre salga el aviso. No toca los datos guardados.
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.map(x => caches.delete(x)))).then(() => self.registration.unregister())));

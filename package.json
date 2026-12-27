@@ -1,2 +1,0 @@
-{ "name": "escaner-onepiece", "private": true, "type": "module",
-  "scripts": { "actualizar": "node actualizar.js", "start": "node servidor.js" } }
